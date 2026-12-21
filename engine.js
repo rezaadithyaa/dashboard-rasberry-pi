@@ -98,6 +98,18 @@ class Engine {
   }
 
   snapshot() {
+    const validasi = Math.max(1, this.cfg.validasi);
+    const pulih = Math.max(1, this.cfg.pulih);
+    const mqPct = Math.round((Math.min(this.run.mq, validasi) / validasi) * 100);
+    const flamePct = Math.round((Math.min(this.run.flame, validasi) / validasi) * 100);
+    const pulihPct = Math.round((Math.min(this.down, pulih) / pulih) * 100);
+    const mqSamplePct = Math.round(
+      (this.samples.mq.reduce((sum, v) => sum + v, 0) / SAMPLES_COUNT) * 100
+    );
+    const flameSamplePct = Math.round(
+      (this.samples.flame.reduce((sum, v) => sum + v, 0) / SAMPLES_COUNT) * 100
+    );
+
     return {
       status: this.status,
       since: this.since,
@@ -106,6 +118,15 @@ class Engine {
       run: { ...this.run },
       down: this.down,
       warmup: this.warmup,
+      percent: {
+        mq: mqPct,
+        flame: flamePct,
+        pulih: pulihPct,
+      },
+      sample_percent: {
+        mq: mqSamplePct,
+        flame: flameSamplePct,
+      },
       samples: {
         mq: [...this.samples.mq],
         flame: [...this.samples.flame],

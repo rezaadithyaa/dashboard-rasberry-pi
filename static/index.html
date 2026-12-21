@@ -85,8 +85,8 @@
           <div class="beacon" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core" data-icon></span></div>
         </div>
         <div class="tiles">
-          <a class="card tile" href="#sensor"><span class="l">MQ-2 · asap dan gas<span class="pill" data-pill="mq">Normal</span></span><span class="val" data-bind="mqTile">Normal</span><span class="s">Validasi <span data-bind="mqVal">0/3</span></span></a>
-          <a class="card tile" href="#sensor"><span class="l">Flame sensor<span class="pill" data-pill="fl">Normal</span></span><span class="val" data-bind="flTile">Normal</span><span class="s">Validasi <span data-bind="flVal">0/3</span></span></a>
+          <a class="card tile" href="#sensor"><span class="l">MQ-2 · asap dan gas<span class="pill" data-pill="mq">Normal</span></span><span class="val pct" data-bind="mqPct">0%</span><span class="bar"><i data-bar="mq"></i></span><span class="s" data-bind="mqSub">Normal · aktivitas 0%</span></a>
+          <a class="card tile" href="#sensor"><span class="l">Flame sensor<span class="pill" data-pill="fl">Normal</span></span><span class="val pct" data-bind="flPct">0%</span><span class="bar"><i data-bar="flame"></i></span><span class="s" data-bind="flSub">Normal · aktivitas 0%</span></a>
           <a class="card tile" href="#alarm"><span class="l">Alarm lokal</span><span class="val" data-bind="alarmTile">Siaga</span><span class="s">LED GPIO22 · buzzer GPIO23</span></a>
           <a class="card tile" href="#alarm"><span class="l">Koneksi</span><span class="val" data-bind="netTile">Online</span><span class="s">Telegram: <span data-bind="tgTxt">Siap</span></span></a>
         </div>
@@ -104,9 +104,10 @@
               <h2><span class="sico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h9.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.2 11.2 3.4 3.4 0 0 0 7 18z"/></svg></span><span>MQ-2<small>Asap dan gas · keluaran D0</small></span></h2>
               <span class="pill" data-pill="mq">Normal</span>
             </div>
-            <p class="big" data-bind="mqTile">Normal</p>
+            <p class="big pct" data-bind="mqPct">0%</p>
+            <div class="bar bar-lg"><i data-bar="mq"></i></div>
             <div class="strip" data-strip="mq" aria-hidden="true"></div>
-            <div class="scap"><span>30 sampel terakhir</span><b>Validasi <span data-bind="mqVal">0/3</span></b></div>
+            <div class="scap"><span data-bind="mqSub">Normal · aktivitas 0%</span><b>Validasi <span data-bind="mqVal">0%</span></b></div>
             <p class="d">Semikonduktor SnO₂ yang berubah konduktivitasnya saat terpapar gas mudah terbakar dan asap. Tidak spesifik pada asap sampah, perlu pemanasan awal, dan responsnya bervariasi antarunit.</p>
           </div>
           <div class="card sensor">
@@ -114,9 +115,10 @@
               <h2><span class="sico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.7 3.6 5 5.4 5 10a5 5 0 0 1-10 0c0-2 .9-3.3 2.1-4.2.1 1.6.8 2.4 1.6 2.7C10.4 9.2 11 6 12 3z"/></svg></span><span>Flame sensor<small>Inframerah nyala api · keluaran D0</small></span></h2>
               <span class="pill" data-pill="fl">Normal</span>
             </div>
-            <p class="big" data-bind="flTile">Normal</p>
+            <p class="big pct" data-bind="flPct">0%</p>
+            <div class="bar bar-lg"><i data-bar="flame"></i></div>
             <div class="strip" data-strip="flame" aria-hidden="true"></div>
-            <div class="scap"><span>30 sampel terakhir</span><b>Validasi <span data-bind="flVal">0/3</span></b></div>
+            <div class="scap"><span data-bind="flSub">Normal · aktivitas 0%</span><b>Validasi <span data-bind="flVal">0%</span></b></div>
             <p class="d">Fotodioda inframerah yang merespons radiasi nyala. Jarak, sudut, intensitas sumber, dan cahaya sekitar memengaruhi hasil, jadi sensitivitas perlu diuji pada konfigurasi aktual.</p>
           </div>
         </div>
@@ -126,10 +128,10 @@
           <div class="kv"><span class="k">Sampel pemulihan</span><span class="v mono" data-bind="cPul">5 sampel</span></div>
           <div class="kv"><span class="k">Interval baca</span><span class="v mono">1 detik</span></div>
           <div style="margin-top:6px">
-            <div class="scap"><span data-bind="recLbl">Siaga</span><b data-bind="recVal">0/5</b></div>
+            <div class="scap"><span data-bind="recLbl">Siaga</span><b data-bind="recVal">0%</b></div>
             <div class="bar"><i data-recbar></i></div>
           </div>
-          <p class="note">Status naik setelah indikasi muncul pada sampel berturut-turut. Status turun hanya setelah sensor normal stabil, supaya alarm tidak berkedip. Keluaran digital menandai ambang terlampaui, bukan konsentrasi, jadi angka ppm tidak ditampilkan tanpa ADC dan kalibrasi.</p>
+          <p class="note">Status naik setelah indikasi muncul pada sampel berturut-turut. Status turun hanya setelah sensor normal stabil, supaya alarm tidak berkedip. Persentase menunjukkan progres validasi ambang digital (D0) dan proporsi sampel aktif dari 30 pembacaan terakhir, bukan konsentrasi ppm tanpa ADC dan kalibrasi.</p>
         </div>
       </section>
 
@@ -185,7 +187,7 @@
       <section class="view" data-view="uji" hidden>
         <div class="card livebar" aria-live="polite">
           <div class="s"><span class="gl" data-gl></span><b data-bind="stLabel">Aman</b></div>
-          <span class="m">MQ-2 <span data-bind="mqVal">0/3</span> · Flame <span data-bind="flVal">0/3</span></span>
+          <span class="m">MQ-2 <span data-bind="mqVal">0%</span> · Flame <span data-bind="flVal">0%</span></span>
           <span class="m">Telegram: <span data-bind="tgTxt">Siap</span></span>
           <span class="m">Internet: <span data-bind="netTile">Online</span></span>
         </div>
@@ -277,7 +279,7 @@
       <section class="view" data-view="tentang" hidden>
         <div class="card">
           <p class="lead">Sistem deteksi dini asap pembakaran terbuka dan titik api, berbasis Raspberry Pi.</p>
-          <p class="muted" style="margin-top:14px;max-width:62ch">SmokeGuard Pi adalah purwarupa pembelajaran yang menggabungkan sensor MQ-2 dan flame sensor dengan program Python. Sistem menentukan status, menyalakan alarm lokal, memperbarui dasbor, dan mengirim peringatan Telegram bila internet tersedia.</p>
+          <p class="muted" style="margin-top:14px;max-width:62ch">SmokeGuard Pi adalah purwarupa pembelajaran yang menggabungkan sensor MQ-2 dan flame sensor dengan backend Node.js (Express). Sistem menentukan status, menyalakan alarm lokal, memperbarui dasbor, dan mengirim peringatan Telegram bila internet tersedia.</p>
         </div>
         <div class="two">
           <div class="card">
@@ -429,14 +431,29 @@ function scenario(k){
 }
 
 /* ---------- tampilan ---------- */
+const toPct=(v,max)=>Math.round(Math.min(Math.max(0,v),Math.max(1,max))/Math.max(1,max)*100);
+function sensorPct(k){
+  if(S.percent&&typeof S.percent[k]==='number')return S.percent[k];
+  return toPct(S.run[k],cfg.validasi);
+}
+function sensorSamplePct(k){
+  if(S.sample_percent&&typeof S.sample_percent[k]==='number')return S.sample_percent[k];
+  const arr=S.samples[k]||[];
+  if(!arr.length)return 0;
+  return Math.round(arr.reduce((sum,v)=>sum+(v===1?1:0),0)/arr.length*100);
+}
 function paintSensor(k,id,validTxt){
   const run=S.run[k],valid=run>=cfg.validasi;
+  const pct=sensorPct(k),sPct=sensorSamplePct(k);
   let tile='Normal',pill='Normal',c='';
   if(k==='mq'&&S.warmup>0){tile='Pemanasan';pill='Pemanasan '+S.warmup+' d'}
   else if(valid){tile=validTxt;pill='Tervalidasi';c='danger'}
   else if(run>0){tile='Menunggu validasi';pill='Menunggu';c='warn'}
   setT(id+'Tile',tile);setPill(id,pill,c);
-  setT(id+'Val',Math.min(run,cfg.validasi)+'/'+cfg.validasi);
+  setT(id+'Pct',pct+'%');
+  setT(id+'Val',pct+'%');
+  setT(id+'Sub',tile+' · aktivitas '+sPct+'%');
+  $$('[data-bar="'+k+'"]').forEach(e=>{e.style.width=pct+'%'});
   const arr=S.samples[k],off=arr.length-N;
   $$('[data-strip="'+k+'"]').forEach(strip=>{
     const cells=strip.children;
@@ -470,7 +487,7 @@ function render(){
   setT('stLabel',LABEL[S.status]);setT('stDesc',DESC[S.status]);
   setT('fUpd',fmtT(S.updated));
   setT('fSince',fmtT(S.since)+' · '+dur(Date.now()-S.since));
-  setT('fVal','MQ-2 '+Math.min(S.run.mq,cfg.validasi)+'/'+cfg.validasi+' · Flame '+Math.min(S.run.flame,cfg.validasi)+'/'+cfg.validasi);
+  setT('fVal','MQ-2 '+sensorPct('mq')+'% · Flame '+sensorPct('flame')+'%');
   paintSensor('mq','mq','Melewati ambang');
   paintSensor('flame','fl','Api terdeteksi');
 
@@ -492,8 +509,9 @@ function render(){
 
   setT('cVal',cfg.validasi+' berturut-turut');setT('cPul',cfg.pulih+' sampel');setT('cJeda',cfg.jeda+' d');
   setT('recLbl',S.down>0?'Pemulihan berjalan':'Siaga');
-  setT('recVal',Math.min(S.down,cfg.pulih)+'/'+cfg.pulih);
-  $$('[data-recbar]').forEach(e=>{e.style.width=Math.min(100,S.down/cfg.pulih*100)+'%'});
+  const recPct=(S.percent&&typeof S.percent.pulih==='number')?S.percent.pulih:toPct(S.down,cfg.pulih);
+  setT('recVal',recPct+'%');
+  $$('[data-recbar]').forEach(e=>{e.style.width=recPct+'%'});
   setT('oVal',String(cfg.validasi));setT('oPul',String(cfg.pulih));setT('oJed',String(cfg.jeda));
 
   $$('[data-sc]').forEach(b=>{
@@ -552,7 +570,7 @@ function copyCsv(){
   else fallback();
 }
 
-/* ---------- mode live (Flask di Raspberry Pi) ---------- */
+/* ---------- mode live (Node.js di Raspberry Pi) ---------- */
 async function pull(){
   try{
     const [a,b]=await Promise.all([fetch('api/status',{cache:'no-store'}),fetch('api/log?limit=100',{cache:'no-store'})]);
@@ -560,6 +578,7 @@ async function pull(){
     const j=await a.json(),l=await b.json();
     S.reachable=true;S.status=j.status;S.since=j.since;S.updated=j.updated;S.online=j.online;
     S.run=j.run;S.down=j.down;S.warmup=j.warmup||0;S.samples=j.samples;S.tg=j.telegram||S.tg;
+    S.percent=j.percent||null;S.sample_percent=j.sample_percent||null;
     cfg.validasi=j.config.validasi;cfg.pulih=j.config.pulih;cfg.jeda=j.config.jeda_telegram;
     if(j.location)setT('loc',j.location);
     S.log=l;logDirty=true;

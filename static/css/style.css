@@ -749,6 +749,15 @@ h1, h2, h3, p, ul, ol, dl, dd {
   margin-top: 6px;
 }
 
+.bar-lg {
+  height: 8px;
+  margin: -4px 0 14px;
+}
+
+.pct {
+  font-variant-numeric: tabular-nums;
+}
+
 .bar i {
   display: block;
   height: 100%;
