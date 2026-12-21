@@ -1,0 +1,29 @@
+{
+  "name": "smokeguard-pi",
+  "version": "1.0.0",
+  "description": "Sistem deteksi dini asap pembakaran terbuka dan titik api berbasis Raspberry Pi (Backend Node.js + Express)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:conn": "node testConnection.js",
+    "sim": "node server.js"
+  },
+  "keywords": [
+    "raspberry-pi",
+    "iot",
+    "smokeguard",
+    "mq2",
+    "flame-sensor",
+    "express",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

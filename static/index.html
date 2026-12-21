@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="smokeguard-mode" content="live">
+<title>SmokeGuard Pi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app" data-status="aman">
+<div class="shell">
+
+  <aside class="sb" id="sb" aria-label="Navigasi utama">
+    <div class="sb-in">
+      <div class="sb-brand">
+        <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3.4" stroke-linecap="round"/></svg></div>
+        <div><div class="bname">SmokeGuard Pi</div><div class="bsub">Raspberry Pi · <span data-bind="loc">Area uji</span></div></div>
+      </div>
+      <nav class="sb-nav" aria-label="Menu">
+        <p class="grp">Pantau</p>
+        <a class="nav" href="#ringkasan" data-nav="ringkasan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Ringkasan</a>
+        <a class="nav" href="#sensor" data-nav="sensor"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Sensor</a>
+        <a class="nav" href="#alarm" data-nav="alarm"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>Alarm dan notifikasi</a>
+        <a class="nav" href="#riwayat" data-nav="riwayat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Riwayat<span class="badge" id="navBadge" title="Peringatan 24 jam terakhir">0</span></a>
+        <p class="grp">Kelola</p>
+        <a class="nav" href="#uji" data-nav="uji"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg>Uji skenario</a>
+        <a class="nav" href="#perangkat" data-nav="perangkat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Perangkat</a>
+        <a class="nav" href="#pengaturan" data-nav="pengaturan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Pengaturan</a>
+        <p class="grp">Proyek</p>
+        <a class="nav" href="#tentang" data-nav="tentang"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Tentang</a>
+      </nav>
+      <div class="sb-foot">
+        <div class="sbstat" aria-live="polite">
+          <span class="gl" data-gl></span>
+          <div><small>Status saat ini</small><b data-bind="stLabel">Aman</b></div>
+        </div>
+        <div class="sb-tools">
+          <button class="tbtn" id="soundBtn" aria-pressed="false" aria-label="Bunyikan alarm di peramban" title="Bunyi alarm di peramban"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <button class="tbtn" id="themeBtn" aria-label="Ganti tema terang atau gelap" title="Ganti tema"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main">
+    <header class="mtop">
+      <button class="menu" id="menuBtn" aria-label="Buka menu" aria-controls="sb" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="b">SmokeGuard Pi</span>
+      <span class="st"><span class="gl" data-gl></span><span data-bind="stLabel">Aman</span></span>
+    </header>
+
+    <div class="content">
+      <div class="phead">
+        <div>
+          <p class="crumb">SmokeGuard Pi</p>
+          <h1 id="pageTitle">Ringkasan</h1>
+          <p class="psub" id="pageSub">Kondisi terkini area pantau</p>
+        </div>
+        <div class="pchips">
+          <span class="chip"><span class="dot"></span><span id="modeTxt">Mode demo</span></span>
+          <span class="chip" id="netChip"><span class="dot"></span><span id="netTxt">Online</span></span>
+        </div>
+      </div>
+
+      <!-- RINGKASAN -->
+      <section class="view" data-view="ringkasan">
+        <div class="card hero" aria-live="polite">
+          <div>
+            <h2 class="eyebrow">Status sistem</h2>
+            <p class="status" data-bind="stLabel">Aman</p>
+            <p class="desc" data-bind="stDesc"></p>
+            <dl class="facts">
+              <div><dt>Diperbarui</dt><dd data-bind="fUpd">--:--:--</dd></div>
+              <div><dt>Status sejak</dt><dd data-bind="fSince">--</dd></div>
+              <div><dt>Validasi</dt><dd data-bind="fVal">--</dd></div>
+            </dl>
+          </div>
+          <div class="beacon" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core" data-icon></span></div>
+        </div>
+        <div class="tiles">
+          <a class="card tile" href="#sensor"><span class="l">MQ-2 · asap dan gas<span class="pill" data-pill="mq">Normal</span></span><span class="val" data-bind="mqTile">Normal</span><span class="s">Validasi <span data-bind="mqVal">0/3</span></span></a>
+          <a class="card tile" href="#sensor"><span class="l">Flame sensor<span class="pill" data-pill="fl">Normal</span></span><span class="val" data-bind="flTile">Normal</span><span class="s">Validasi <span data-bind="flVal">0/3</span></span></a>
+          <a class="card tile" href="#alarm"><span class="l">Alarm lokal</span><span class="val" data-bind="alarmTile">Siaga</span><span class="s">LED GPIO22 · buzzer GPIO23</span></a>
+          <a class="card tile" href="#alarm"><span class="l">Koneksi</span><span class="val" data-bind="netTile">Online</span><span class="s">Telegram: <span data-bind="tgTxt">Siap</span></span></a>
+        </div>
+        <div class="card">
+          <div class="lhead"><h2 class="ct">Kejadian terbaru</h2><a class="link" href="#riwayat">Lihat semua</a></div>
+          <ul class="log" id="recent"></ul>
+        </div>
+      </section>
+
+      <!-- SENSOR -->
+      <section class="view" data-view="sensor" hidden>
+        <div class="two">
+          <div class="card sensor">
+            <div class="top">
+              <h2><span class="sico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h9.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.2 11.2 3.4 3.4 0 0 0 7 18z"/></svg></span><span>MQ-2<small>Asap dan gas · keluaran D0</small></span></h2>
+              <span class="pill" data-pill="mq">Normal</span>
+            </div>
+            <p class="big" data-bind="mqTile">Normal</p>
+            <div class="strip" data-strip="mq" aria-hidden="true"></div>
+            <div class="scap"><span>30 sampel terakhir</span><b>Validasi <span data-bind="mqVal">0/3</span></b></div>
+            <p class="d">Semikonduktor SnO₂ yang berubah konduktivitasnya saat terpapar gas mudah terbakar dan asap. Tidak spesifik pada asap sampah, perlu pemanasan awal, dan responsnya bervariasi antarunit.</p>
+          </div>
+          <div class="card sensor">
+            <div class="top">
+              <h2><span class="sico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.7 3.6 5 5.4 5 10a5 5 0 0 1-10 0c0-2 .9-3.3 2.1-4.2.1 1.6.8 2.4 1.6 2.7C10.4 9.2 11 6 12 3z"/></svg></span><span>Flame sensor<small>Inframerah nyala api · keluaran D0</small></span></h2>
+              <span class="pill" data-pill="fl">Normal</span>
+            </div>
+            <p class="big" data-bind="flTile">Normal</p>
+            <div class="strip" data-strip="flame" aria-hidden="true"></div>
+            <div class="scap"><span>30 sampel terakhir</span><b>Validasi <span data-bind="flVal">0/3</span></b></div>
+            <p class="d">Fotodioda inframerah yang merespons radiasi nyala. Jarak, sudut, intensitas sumber, dan cahaya sekitar memengaruhi hasil, jadi sensitivitas perlu diuji pada konfigurasi aktual.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="ct">Validasi dan pemulihan</h2>
+          <div class="kv"><span class="k">Sampel validasi</span><span class="v mono" data-bind="cVal">3 berturut-turut</span></div>
+          <div class="kv"><span class="k">Sampel pemulihan</span><span class="v mono" data-bind="cPul">5 sampel</span></div>
+          <div class="kv"><span class="k">Interval baca</span><span class="v mono">1 detik</span></div>
+          <div style="margin-top:6px">
+            <div class="scap"><span data-bind="recLbl">Siaga</span><b data-bind="recVal">0/5</b></div>
+            <div class="bar"><i data-recbar></i></div>
+          </div>
+          <p class="note">Status naik setelah indikasi muncul pada sampel berturut-turut. Status turun hanya setelah sensor normal stabil, supaya alarm tidak berkedip. Keluaran digital menandai ambang terlampaui, bukan konsentrasi, jadi angka ppm tidak ditampilkan tanpa ADC dan kalibrasi.</p>
+        </div>
+      </section>
+
+      <!-- ALARM DAN NOTIFIKASI -->
+      <section class="view" data-view="alarm" hidden>
+        <div class="two">
+          <div class="card">
+            <h2 class="ct">Alarm lokal</h2>
+            <div class="kv"><span class="k">LED · GPIO22</span><span class="v"><span data-bind="ledTxt">Mati</span><span class="led" data-led></span></span></div>
+            <div class="kv"><span class="k">Buzzer · GPIO23</span><span class="v"><span data-bind="bzTxt">Mati</span><span class="bz" data-bz aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div>
+            <p class="note">Alarm bekerja langsung dari Raspberry Pi dan tidak bergantung pada internet.</p>
+          </div>
+          <div class="card">
+            <h2 class="ct">Koneksi dan Telegram</h2>
+            <div class="kv"><span class="k">Internet</span><span class="v"><span class="pill" data-pill="net">Online</span></span></div>
+            <div class="kv"><span class="k">Telegram</span><span class="v" data-bind="tgTxt">Siap</span></div>
+            <div class="kv"><span class="k">Pesan terakhir</span><span class="v mono" data-bind="tgT">--:--:--</span></div>
+            <div class="kv"><span class="k">Jeda antarpesan</span><span class="v mono" data-bind="cJeda">30 d</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="ct">Aturan notifikasi</h2>
+          <ul class="plist">
+            <li>Pesan dikirim sekali saat status naik menjadi Waspada Asap atau Bahaya Api.</li>
+            <li>Pesan berikutnya ditahan selama jeda yang diatur admin, supaya tidak berulang.</li>
+            <li>Jika internet putus, alarm lokal tetap bekerja dan kegagalan pengiriman dicatat di riwayat.</li>
+            <li>Token bot Telegram disimpan di berkas konfigurasi perangkat, tidak di dasbor.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RIWAYAT -->
+      <section class="view" data-view="riwayat" hidden>
+        <div class="card">
+          <div class="lhead">
+            <div class="seg" id="seg" role="group" aria-label="Filter riwayat">
+              <button data-f="semua" aria-pressed="true">Semua</button>
+              <button data-f="waspada" aria-pressed="false">Waspada</button>
+              <button data-f="bahaya" aria-pressed="false">Bahaya</button>
+              <button data-f="sistem" aria-pressed="false">Sistem</button>
+            </div>
+            <div class="lctl">
+              <button class="btn" id="copyBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Salin log CSV</button>
+              <a class="btn" id="dlBtn" href="api/log.csv" download hidden>Unduh log</a>
+            </div>
+          </div>
+          <div class="lrow h" aria-hidden="true"><span>Waktu</span><span>Status</span><span>Catatan</span></div>
+          <ul class="log" id="log"></ul>
+        </div>
+      </section>
+
+      <!-- UJI SKENARIO -->
+      <section class="view" data-view="uji" hidden>
+        <div class="card livebar" aria-live="polite">
+          <div class="s"><span class="gl" data-gl></span><b data-bind="stLabel">Aman</b></div>
+          <span class="m">MQ-2 <span data-bind="mqVal">0/3</span> · Flame <span data-bind="flVal">0/3</span></span>
+          <span class="m">Telegram: <span data-bind="tgTxt">Siap</span></span>
+          <span class="m">Internet: <span data-bind="netTile">Online</span></span>
+        </div>
+        <div class="sims" id="simBody">
+          <button class="sc" data-sc="normal" aria-pressed="true"><b>Kondisi normal / pemulihan</b><span>Aman tanpa alarm berulang; alarm berhenti setelah validasi pulih</span></button>
+          <button class="sc" data-sc="asap" aria-pressed="false"><b>Indikasi asap/gas</b><span>Waspada Asap, alarm dan dasbor sesuai</span></button>
+          <button class="sc" data-sc="api" aria-pressed="false"><b>Indikasi api</b><span>Bahaya Api dan alarm aktif</span></button>
+          <button class="sc" data-sc="both" aria-pressed="false"><b>Kedua sensor aktif</b><span>Bahaya Api diprioritaskan, satu notifikasi per transisi</span></button>
+          <button class="sc" data-sc="offline" aria-pressed="false"><b>Jaringan terputus</b><span>Sensor dan alarm lokal tetap bekerja, kegagalan dicatat</span></button>
+          <button class="sc" data-sc="glitch"><b>Lonjakan sesaat</b><span>Satu sampel MQ-2 disaring validasi, status tetap</span></button>
+        </div>
+        <p class="note" id="simLive" hidden>Panel simulasi hanya aktif di mode demo. Pada Raspberry Pi, picu sensor dengan sumber uji yang aman dan terawasi.</p>
+        <p class="note" id="simNote">Ini simulasi di peramban. Pada pengujian nyata, jangan membakar sampah terbuka; gunakan sumber uji aman dengan pengawasan pembimbing.</p>
+      </section>
+
+      <!-- PERANGKAT -->
+      <section class="view" data-view="perangkat" hidden>
+        <div class="card">
+          <h2 class="ct">Koneksi pin Raspberry Pi</h2>
+          <div class="scroll">
+            <table class="tbl">
+              <thead><tr><th>Komponen</th><th>GPIO</th><th>Pin fisik</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td>MQ-2 D0</td><td class="m">GPIO17</td><td class="m">11</td><td>Lewat penyesuai level bila keluaran dapat mencapai 5 V</td></tr>
+                <tr><td>Flame sensor D0</td><td class="m">GPIO27</td><td class="m">13</td><td>Logika maksimum 3,3 V</td></tr>
+                <tr><td>LED + resistor 220–330 Ω</td><td class="m">GPIO22</td><td class="m">15</td><td>Katoda ke GND</td></tr>
+                <tr><td>Buzzer aktif</td><td class="m">GPIO23</td><td class="m">16</td><td>Dikendalikan lewat transistor</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="warnbox">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/></svg>
+            <span>GPIO Raspberry Pi bekerja pada 3,3 V dan tidak toleran 5 V. Jangan hubungkan A0 MQ-2 atau keluaran digital 5 V langsung ke GPIO. Raspberry Pi tidak punya masukan analog, jadi A0 memerlukan ADC eksternal.</span>
+          </div>
+        </div>
+        <div class="two">
+          <div class="card">
+            <h2 class="ct">Komponen</h2>
+            <ul class="plist">
+              <li>Raspberry Pi (model tersedia), catu daya, dan microSD</li>
+              <li>Modul MQ-2 dan flame sensor</li>
+              <li>Buzzer aktif, transistor, dan resistor basis</li>
+              <li>LED dan resistor 220–330 Ω, 2–3 set</li>
+              <li>Pembagi tegangan atau logic level shifter, 2 kanal</li>
+              <li>Kabel jumper, breadboard, dan enclosure berventilasi</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2 class="ct">Informasi perangkat</h2>
+            <div class="kv"><span class="k">Lokasi</span><span class="v" data-bind="loc">Area uji</span></div>
+            <div class="kv"><span class="k">Sumber data</span><span class="v" data-bind="modeTxt2">Mode demo</span></div>
+            <div class="kv"><span class="k">Pemanasan MQ-2</span><span class="v mono" data-bind="warmTxt">Siap</span></div>
+            <div class="kv"><span class="k">Polaritas D0</span><span class="v">Periksa pada modul aktual</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PENGATURAN -->
+      <section class="view" data-view="pengaturan" hidden>
+        <div class="card">
+          <div class="row" style="margin-bottom:8px">
+            <h2 class="ct" style="margin:0">Ambang validasi</h2>
+            <label class="row" style="gap:12px;font-size:12.5px;color:var(--muted)">Mode admin <button class="sw" id="adminSw" role="switch" aria-checked="false" aria-label="Mode admin"></button></label>
+          </div>
+          <p class="hint" id="adminHint" style="margin-bottom:8px">Hanya admin yang boleh mengubah ambang validasi.</p>
+          <div class="step"><div><div class="k">Sampel validasi</div><div class="hint">Berturut-turut sebelum status naik</div></div>
+            <div class="stepper"><button data-step="validasi:-1" aria-label="Kurangi sampel validasi">−</button><output data-bind="oVal">3</output><button data-step="validasi:1" aria-label="Tambah sampel validasi">+</button></div></div>
+          <div class="step"><div><div class="k">Sampel pemulihan</div><div class="hint">Normal stabil sebelum status turun</div></div>
+            <div class="stepper"><button data-step="pulih:-1" aria-label="Kurangi sampel pemulihan">−</button><output data-bind="oPul">5</output><button data-step="pulih:1" aria-label="Tambah sampel pemulihan">+</button></div></div>
+          <div class="step"><div><div class="k">Jeda pesan Telegram</div><div class="hint">Detik, mencegah pesan berulang</div></div>
+            <div class="stepper"><button data-step="jeda:-1" aria-label="Kurangi jeda Telegram">−</button><output data-bind="oJed">30</output><button data-step="jeda:1" aria-label="Tambah jeda Telegram">+</button></div></div>
+          <div class="tokenbox" id="tokenBox" hidden>
+            <input type="password" id="token" placeholder="Token admin" autocomplete="off" aria-label="Token admin">
+            <button class="btn primary" id="apply">Terapkan ke perangkat</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="ct">Tampilan</h2>
+          <div class="step" style="border-top:0;padding-top:0"><div><div class="k">Tema</div><div class="hint">Hitam putih, terang atau gelap</div></div>
+            <div class="seg" id="themeSeg" role="group" aria-label="Tema">
+              <button data-th="system" aria-pressed="true">Sistem</button><button data-th="light" aria-pressed="false">Terang</button><button data-th="dark" aria-pressed="false">Gelap</button>
+            </div></div>
+          <div class="step"><div><div class="k">Bunyi alarm di peramban</div><div class="hint">Berbunyi saat status Waspada atau Bahaya, selama halaman terbuka</div></div>
+            <button class="sw" id="soundSw" role="switch" aria-checked="false" aria-label="Bunyi alarm di peramban"></button></div>
+        </div>
+      </section>
+
+      <!-- TENTANG -->
+      <section class="view" data-view="tentang" hidden>
+        <div class="card">
+          <p class="lead">Sistem deteksi dini asap pembakaran terbuka dan titik api, berbasis Raspberry Pi.</p>
+          <p class="muted" style="margin-top:14px;max-width:62ch">SmokeGuard Pi adalah purwarupa pembelajaran yang menggabungkan sensor MQ-2 dan flame sensor dengan program Python. Sistem menentukan status, menyalakan alarm lokal, memperbarui dasbor, dan mengirim peringatan Telegram bila internet tersedia.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <h2 class="ct">Cara kerja</h2>
+            <ol class="steps">
+              <li>Program menginisialisasi GPIO, konfigurasi, dan layanan.</li>
+              <li>MQ-2 dipanaskan, lalu sistem memeriksa ketersediaan sensor.</li>
+              <li>Raspberry Pi membaca D0 MQ-2 dan flame sensor.</li>
+              <li>Program mengambil sampel berulang dan memvalidasinya.</li>
+              <li>Status ditetapkan: Aman, Waspada Asap, atau Bahaya Api.</li>
+              <li>Buzzer dan LED diaktifkan sesuai status.</li>
+              <li>Dasbor dan riwayat diperbarui, Telegram dikirim satu kali per transisi.</li>
+              <li>Setelah sensor normal stabil, alarm berhenti dan status kembali Aman.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h2 class="ct">Tujuan pembangunan berkelanjutan</h2>
+            <div class="sdg"><b>SDG 3</b><span>Kehidupan sehat dan sejahtera. Kewaspadaan dini membantu warga menghindari paparan asap.</span></div>
+            <div class="sdg"><b>SDG 11</b><span>Kota dan permukiman berkelanjutan. Pemantauan lokal meningkatkan kesiapsiagaan kawasan padat.</span></div>
+            <div class="sdg"><b>SDG 13</b><span>Penanganan perubahan iklim. Edukasi dan respons awal terhadap pembakaran terbuka.</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="ct">Tim</h2>
+          <div class="team">
+            <div class="person"><b>Reza Adithya Wijaya</b><p class="r">PM dan Lead Programmer</p><span class="mono muted">152025054</span></div>
+            <div class="person"><b>Azmi Fauzi Shoufwan Athallah</b><p class="r">Backend dan Dashboard Developer</p><span class="mono muted">152025052</span></div>
+            <div class="person"><b>Aqmal Nur Ramadhan</b><p class="r">Hardware Engineer dan Front End Developer</p><span class="mono muted">152025071</span></div>
+          </div>
+          <p class="note" style="margin-top:18px">Praktikum Pemrograman Dasar, Informatika, Institut Teknologi Nasional Bandung, 2026. Perangkat ini prototipe pembelajaran, bukan alarm kebakaran tersertifikasi, dan hasil sensor berupa indikasi, bukan pengukuran baku.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</div>
+<div class="toast" id="toastBox" hidden><span id="toast" role="status"></span></div>
+
+<script>
+(function(){
+'use strict';
+const LIVE=!!document.querySelector('meta[name="smokeguard-mode"][content="live"]');
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const pad=n=>String(n).padStart(2,'0');
+const fmtT=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+const SEV={aman:0,waspada:1,bahaya:2};
+const LABEL={aman:'Aman',waspada:'Waspada Asap',bahaya:'Bahaya Api',sistem:'Sistem'};
+const DESC={
+  aman:'Tidak ada indikasi asap/gas maupun nyala api. Pemantauan berjalan normal.',
+  waspada:'Sensor MQ-2 melewati ambang dan sudah tervalidasi. Periksa lokasi dengan aman dan hubungi pihak berwenang bila perlu.',
+  bahaya:'Flame sensor mendeteksi indikasi nyala api yang sudah tervalidasi. Jauhi lokasi dan hubungi pemadam kebakaran.'
+};
+const svg=p=>'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const ICON={
+  aman:svg('<path d="M5 12.5l4.2 4.2L19 7"/>'),
+  waspada:svg('<path d="M7 18h9.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.2 11.2 3.4 3.4 0 0 0 7 18z"/>'),
+  bahaya:svg('<path d="M12 3c.7 3.6 5 5.4 5 10a5 5 0 0 1-10 0c0-2 .9-3.3 2.1-4.2.1 1.6.8 2.4 1.6 2.7C10.4 9.2 11 6 12 3z"/>')
+};
+const VIEWS={
+  ringkasan:['Ringkasan','Kondisi terkini area pantau'],
+  sensor:['Sensor','Pembacaan MQ-2 dan flame sensor'],
+  alarm:['Alarm dan notifikasi','Alarm lokal, koneksi, dan Telegram'],
+  riwayat:['Riwayat','Perubahan status dan kejadian sistem'],
+  uji:['Uji skenario','Simulasi sesuai rencana pengujian'],
+  perangkat:['Perangkat','Komponen, koneksi pin, dan keselamatan rangkaian'],
+  pengaturan:['Pengaturan','Ambang validasi dan tampilan'],
+  tentang:['Tentang','Ringkasan proyek dan tim']
+};
+const LIM={validasi:[2,8,1],pulih:[3,15,1],jeda:[10,300,10]};
+const N=30;
+
+const cfg={validasi:3,pulih:5,jeda:30};
+const S={
+  status:'aman',since:Date.now(),updated:Date.now(),
+  run:{mq:0,flame:0},down:0,warmup:0,
+  samples:{mq:Array(N).fill(0),flame:Array(N).fill(0)},
+  online:true,tg:{state:'siap',t:0},lastTg:0,log:[],reachable:true
+};
+const sim={mq:false,flame:false}, pulse={mq:false};
+let filter='semua',admin=false,soundOn=false,logDirty=true,lastStatus='',ac=null,beepN=0,tt=null;
+
+/* ---------- utilitas ---------- */
+const setT=(k,v)=>$$('[data-bind="'+k+'"]').forEach(e=>{if(e.textContent!==v)e.textContent=v});
+const setPill=(k,t,c)=>$$('[data-pill="'+k+'"]').forEach(e=>{e.textContent=t;e.className='pill '+c});
+function dur(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?h+'j '+m+'m':m?m+'m '+pad(r)+'d':r+'d'}
+function fmtLog(t){const d=new Date(t);return d.toDateString()===new Date().toDateString()?fmtT(t):pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function toast(m){const b=$('#toastBox');$('#toast').textContent=m;b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{b.hidden=true},2600)}
+function addLog(status,note){S.log.unshift({t:Date.now(),status:status,note:note});if(S.log.length>200)S.log.pop();logDirty=true}
+function beep(f,d){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type='square';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02);
+  }catch(e){}
+}
+
+/* ---------- logika status (setara dengan engine.js) ---------- */
+function transition(prev,next){
+  const now=Date.now();let note;
+  S.status=next;S.since=now;
+  if(next==='bahaya')note='Flame sensor tervalidasi'+(S.run.mq>=cfg.validasi?' · MQ-2 juga melewati ambang':'');
+  else if(next==='waspada')note=prev==='bahaya'?'Flame normal stabil · MQ-2 masih melewati ambang':'Ambang MQ-2 tervalidasi';
+  else note='Sensor normal stabil selama '+cfg.pulih+' sampel, alarm berhenti';
+  if(SEV[next]>SEV[prev]){
+    if(!S.online){note+=' · Telegram gagal (jaringan terputus), dicatat';S.tg={state:'gagal',t:now}}
+    else if(now-S.lastTg<cfg.jeda*1000){note+=' · Pesan ditahan (batas pesan berulang)';S.tg={state:'ditahan',t:now}}
+    else{note+=' · Telegram terkirim';S.lastTg=now;S.tg={state:'ok',t:now}}
+  }
+  addLog(next,note);
+}
+function step(){
+  const raw={mq:sim.mq||pulse.mq,flame:sim.flame};
+  pulse.mq=false;
+  ['mq','flame'].forEach(k=>{
+    S.samples[k].push(raw[k]?1:0);if(S.samples[k].length>N)S.samples[k].shift();
+    S.run[k]=raw[k]?S.run[k]+1:0;
+  });
+  const n=cfg.validasi;
+  const target=S.run.flame>=n?'bahaya':S.run.mq>=n?'waspada':'aman';
+  const cur=S.status;
+  if(SEV[target]>SEV[cur]){transition(cur,target);S.down=0}
+  else if(SEV[target]<SEV[cur]){
+    const calm=cur==='bahaya'?!raw.flame:(!raw.mq&&!raw.flame);
+    S.down=calm?S.down+1:0;
+    if(S.down>=cfg.pulih){transition(cur,target);S.down=0}
+  }else S.down=0;
+  S.updated=Date.now();
+  if(soundOn&&S.status!=='aman'){
+    beepN++;
+    if(S.status==='bahaya')beep(1200,.3);else if(beepN%2===0)beep(820,.2);
+  }
+  render();
+}
+function setOnline(v){
+  S.online=v;
+  S.tg=v?{state:'siap',t:S.tg.t}:{state:'offline',t:S.tg.t};
+  addLog('sistem',v?'Koneksi internet pulih · Telegram siap kembali':'Koneksi internet terputus · sensor dan alarm lokal tetap bekerja');
+}
+function scenario(k){
+  if(k==='normal'){sim.mq=false;sim.flame=false;toast('Sumber uji dihentikan, menunggu validasi pemulihan')}
+  else if(k==='asap'){sim.mq=true;sim.flame=false;toast('Simulasi asap/gas aktif')}
+  else if(k==='api'){sim.mq=false;sim.flame=true;toast('Simulasi nyala api aktif')}
+  else if(k==='both'){sim.mq=true;sim.flame=true;toast('Kedua sensor aktif')}
+  else if(k==='offline'){setOnline(!S.online);toast(S.online?'Jaringan tersambung kembali':'Jaringan diputus')}
+  else if(k==='glitch'){pulse.mq=true;step();toast('Satu sampel MQ-2 dikirim, disaring validasi');return}
+  render();
+}
+
+/* ---------- tampilan ---------- */
+function paintSensor(k,id,validTxt){
+  const run=S.run[k],valid=run>=cfg.validasi;
+  let tile='Normal',pill='Normal',c='';
+  if(k==='mq'&&S.warmup>0){tile='Pemanasan';pill='Pemanasan '+S.warmup+' d'}
+  else if(valid){tile=validTxt;pill='Tervalidasi';c='danger'}
+  else if(run>0){tile='Menunggu validasi';pill='Menunggu';c='warn'}
+  setT(id+'Tile',tile);setPill(id,pill,c);
+  setT(id+'Val',Math.min(run,cfg.validasi)+'/'+cfg.validasi);
+  const arr=S.samples[k],off=arr.length-N;
+  $$('[data-strip="'+k+'"]').forEach(strip=>{
+    const cells=strip.children;
+    for(let i=0;i<N;i++){const cn=arr[off+i]===1?'on':'';if(cells[i].className!==cn)cells[i].className=cn}
+  });
+}
+function buildRow(e){
+  const li=document.createElement('li');li.className='lrow';
+  const t=document.createElement('span');t.className='t';t.textContent=fmtLog(e.t);
+  const s=document.createElement('span');s.className='pill '+(e.status==='sistem'?'s-sistem':'g s-'+e.status);s.textContent=LABEL[e.status]||'Sistem';
+  const n=document.createElement('span');n.className='n';n.textContent=e.note;
+  li.append(t,s,n);return li;
+}
+function renderLogs(){
+  logDirty=false;
+  const ul=$('#log');ul.textContent='';
+  const items=S.log.filter(e=>filter==='semua'||e.status===filter);
+  if(!items.length){const li=document.createElement('li');li.className='empty';li.textContent='Belum ada kejadian untuk filter ini.';ul.appendChild(li)}
+  else items.forEach(e=>ul.appendChild(buildRow(e)));
+  const rc=$('#recent');rc.textContent='';
+  const rec=S.log.slice(0,4);
+  if(!rec.length){const li=document.createElement('li');li.className='empty';li.textContent='Belum ada kejadian.';rc.appendChild(li)}
+  else rec.forEach(e=>rc.appendChild(buildRow(e)));
+  const day=Date.now()-86400000;
+  $('#navBadge').textContent=S.log.filter(e=>(e.status==='waspada'||e.status==='bahaya')&&e.t>day).length;
+}
+function render(){
+  $('#app').dataset.status=S.status;
+  if(lastStatus!==S.status){$$('[data-icon]').forEach(e=>{e.innerHTML=ICON[S.status]});lastStatus=S.status}
+  $$('[data-gl]').forEach(e=>{e.className='gl '+S.status});
+  setT('stLabel',LABEL[S.status]);setT('stDesc',DESC[S.status]);
+  setT('fUpd',fmtT(S.updated));
+  setT('fSince',fmtT(S.since)+' · '+dur(Date.now()-S.since));
+  setT('fVal','MQ-2 '+Math.min(S.run.mq,cfg.validasi)+'/'+cfg.validasi+' · Flame '+Math.min(S.run.flame,cfg.validasi)+'/'+cfg.validasi);
+  paintSensor('mq','mq','Melewati ambang');
+  paintSensor('flame','fl','Api terdeteksi');
+
+  $$('[data-led]').forEach(e=>{e.className='led'+(S.status==='bahaya'?' on':S.status==='waspada'?' blink':'')});
+  $$('[data-bz]').forEach(e=>{e.className='bz'+(S.status==='bahaya'?' fast':S.status==='waspada'?' slow':'')});
+  setT('ledTxt',S.status==='bahaya'?'Menyala tetap':S.status==='waspada'?'Berkedip':'Mati');
+  setT('bzTxt',S.status==='bahaya'?'Kontinu':S.status==='waspada'?'Putus-putus':'Mati');
+  setT('alarmTile',S.status==='bahaya'?'Aktif kontinu':S.status==='waspada'?'Aktif berkedip':'Siaga');
+
+  const reach=S.reachable,on=reach&&S.online;
+  $('#netChip').className='chip'+(on?'':' off');
+  $('#netTxt').textContent=!reach?'Perangkat tidak terjangkau':S.online?'Online':'Offline';
+  setT('netTile',!reach?'Terputus':S.online?'Online':'Offline');
+  setPill('net',S.online?'Online':'Offline',S.online?'':'danger');
+  const tgMap={siap:'Siap',ok:'Terkirim',gagal:'Gagal, dicatat',ditahan:'Ditahan',offline:'Menunggu jaringan'};
+  setT('tgTxt',tgMap[S.tg.state]||'Siap');
+  setT('tgT',S.tg.t?fmtT(S.tg.t):'--:--:--');
+  setT('warmTxt',S.warmup>0?S.warmup+' d tersisa':'Siap');
+
+  setT('cVal',cfg.validasi+' berturut-turut');setT('cPul',cfg.pulih+' sampel');setT('cJeda',cfg.jeda+' d');
+  setT('recLbl',S.down>0?'Pemulihan berjalan':'Siaga');
+  setT('recVal',Math.min(S.down,cfg.pulih)+'/'+cfg.pulih);
+  $$('[data-recbar]').forEach(e=>{e.style.width=Math.min(100,S.down/cfg.pulih*100)+'%'});
+  setT('oVal',String(cfg.validasi));setT('oPul',String(cfg.pulih));setT('oJed',String(cfg.jeda));
+
+  $$('[data-sc]').forEach(b=>{
+    const k=b.dataset.sc;if(k==='glitch')return;
+    const p=k==='normal'?(!sim.mq&&!sim.flame):k==='asap'?(sim.mq&&!sim.flame):k==='api'?(sim.flame&&!sim.mq):k==='both'?(sim.mq&&sim.flame):!S.online;
+    b.setAttribute('aria-pressed',String(p));
+  });
+  if(logDirty)renderLogs();
+}
+
+/* ---------- navigasi ---------- */
+const sb=$('#sb'),scrim=$('#scrim'),menuBtn=$('#menuBtn'),narrow=matchMedia('(max-width:860px)');
+function syncInert(){sb.inert=narrow.matches&&!sb.classList.contains('open')}
+function openNav(v){
+  sb.classList.toggle('open',v);scrim.hidden=!v;menuBtn.setAttribute('aria-expanded',String(v));syncInert();
+  if(v){const a=sb.querySelector('.nav[aria-current="page"]')||sb.querySelector('.nav');if(a)a.focus()}
+}
+function route(){
+  let name=(location.hash||'').slice(1);if(!VIEWS[name])name='ringkasan';
+  $$('[data-view]').forEach(v=>{v.hidden=v.dataset.view!==name});
+  $$('[data-nav]').forEach(a=>{if(a.dataset.nav===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#pageTitle').textContent=VIEWS[name][0];$('#pageSub').textContent=VIEWS[name][1];
+  openNav(false);
+  try{window.scrollTo(0,0)}catch(e){}
+}
+
+/* ---------- tema dan suara ---------- */
+function applyTheme(m){
+  const r=document.documentElement;
+  if(m==='light'||m==='dark')r.dataset.theme=m;else delete r.dataset.theme;
+  $$('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===m)));
+  try{localStorage.setItem('sg-theme',m)}catch(e){}
+}
+function setSound(v){
+  soundOn=v;$('#soundBtn').setAttribute('aria-pressed',String(v));$('#soundSw').setAttribute('aria-checked',String(v));
+  if(v){beep(660,.12);toast('Bunyi alarm di peramban aktif')}else toast('Bunyi alarm dimatikan');
+}
+
+/* ---------- CSV ---------- */
+function toCsv(){
+  const q=c=>'"'+String(c).replace(/"/g,'""')+'"';
+  const rows=[['waktu','status','catatan']].concat(S.log.slice().reverse().map(e=>{
+    const d=new Date(e.t);
+    return [d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+fmtT(e.t),LABEL[e.status]||'Sistem',e.note];
+  }));
+  return rows.map(r=>r.map(q).join(',')).join('\n');
+}
+function copyCsv(){
+  const text=toCsv();
+  const fallback=()=>{
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);toast(ok?'Log CSV disalin':'Penyalinan diblokir peramban');
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('Log CSV disalin')).catch(fallback)}
+  else fallback();
+}
+
+/* ---------- mode live (Flask di Raspberry Pi) ---------- */
+async function pull(){
+  try{
+    const [a,b]=await Promise.all([fetch('api/status',{cache:'no-store'}),fetch('api/log?limit=100',{cache:'no-store'})]);
+    if(!a.ok||!b.ok)throw new Error('http');
+    const j=await a.json(),l=await b.json();
+    S.reachable=true;S.status=j.status;S.since=j.since;S.updated=j.updated;S.online=j.online;
+    S.run=j.run;S.down=j.down;S.warmup=j.warmup||0;S.samples=j.samples;S.tg=j.telegram||S.tg;
+    cfg.validasi=j.config.validasi;cfg.pulih=j.config.pulih;cfg.jeda=j.config.jeda_telegram;
+    if(j.location)setT('loc',j.location);
+    S.log=l;logDirty=true;
+  }catch(e){S.reachable=false}
+  render();
+}
+async function applyCfg(){
+  try{
+    const r=await fetch('api/config',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':$('#token').value},body:JSON.stringify({validasi:cfg.validasi,pulih:cfg.pulih,jeda_telegram:cfg.jeda})});
+    toast(r.ok?'Pengaturan diterapkan ke perangkat':'Token admin salah atau perangkat menolak');
+  }catch(e){toast('Perangkat tidak terjangkau')}
+}
+
+/* ---------- data awal (demo) ---------- */
+function seed(){
+  const n=Date.now(),m=60000,h=3600000;
+  S.log=[
+    {t:n-23*m,status:'aman',note:'Sensor normal stabil selama '+cfg.pulih+' sampel, alarm berhenti'},
+    {t:n-26*m,status:'waspada',note:'Ambang MQ-2 tervalidasi · Telegram terkirim'},
+    {t:n-3*h-8*m,status:'aman',note:'Sensor normal stabil selama '+cfg.pulih+' sampel, alarm berhenti'},
+    {t:n-3*h-12*m,status:'bahaya',note:'Flame sensor tervalidasi · Telegram terkirim'},
+    {t:n-26*h,status:'waspada',note:'Ambang MQ-2 tervalidasi · Telegram gagal (jaringan terputus), dicatat'},
+    {t:n-50*h,status:'sistem',note:'Sistem dimulai · MQ-2 selesai pemanasan'}
+  ];
+  S.since=n-23*m;S.lastTg=n-26*m;S.tg={state:'ok',t:n-26*m};
+}
+
+/* ---------- pasang kejadian ---------- */
+function init(){
+  $$('[data-strip]').forEach(s=>{for(let i=0;i<N;i++)s.appendChild(document.createElement('i'))});
+  let th='system';try{th=localStorage.getItem('sg-theme')||'system'}catch(e){}
+  applyTheme(th);
+
+  $('#themeBtn').addEventListener('click',()=>{
+    const r=document.documentElement;
+    const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    applyTheme(cur==='dark'?'light':'dark');
+  });
+  $$('#themeSeg button').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.th)));
+  $('#soundBtn').addEventListener('click',()=>setSound(!soundOn));
+  $('#soundSw').addEventListener('click',()=>setSound(!soundOn));
+  $$('#seg button').forEach(b=>b.addEventListener('click',()=>{
+    filter=b.dataset.f;$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));logDirty=true;render();
+  }));
+  $('#copyBtn').addEventListener('click',copyCsv);
+  $$('[data-sc]').forEach(b=>b.addEventListener('click',()=>scenario(b.dataset.sc)));
+  $('#adminSw').addEventListener('click',e=>{
+    admin=!admin;e.currentTarget.setAttribute('aria-checked',String(admin));
+    $$('[data-step]').forEach(x=>{x.disabled=!admin});
+    $('#adminHint').textContent=admin?'Mode admin aktif. Perubahan berlaku untuk validasi berikutnya.':'Hanya admin yang boleh mengubah ambang validasi.';
+  });
+  $$('[data-step]').forEach(b=>{
+    b.disabled=true;
+    b.addEventListener('click',()=>{
+      const p=b.dataset.step.split(':'),k=p[0],d=+p[1],l=LIM[k];
+      cfg[k]=Math.min(l[1],Math.max(l[0],cfg[k]+d*l[2]));render();
+    });
+  });
+  $('#apply').addEventListener('click',applyCfg);
+
+  menuBtn.addEventListener('click',()=>openNav(!sb.classList.contains('open')));
+  scrim.addEventListener('click',()=>openNav(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sb.classList.contains('open')){openNav(false);menuBtn.focus()}});
+  if(narrow.addEventListener)narrow.addEventListener('change',()=>{openNav(false)});
+  window.addEventListener('hashchange',route);
+  syncInert();
+
+  const mode=LIVE?'Live · Raspberry Pi':'Mode demo';
+  $('#modeTxt').textContent=mode;setT('modeTxt2',mode);
+  if(LIVE){
+    $('#simBody').hidden=true;$('#simNote').hidden=true;$('#simLive').hidden=false;
+    $('#copyBtn').hidden=true;$('#dlBtn').hidden=false;$('#tokenBox').hidden=false;
+    route();pull();setInterval(pull,1500);
+  }else{
+    seed();route();render();
+    setInterval(step,1000);
+  }
+}
+init();
+})();
+</script>
+
+</body>
+</html>

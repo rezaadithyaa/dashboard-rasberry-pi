@@ -1,0 +1,16 @@
+[Unit]
+Description=SmokeGuard Pi - Layanan Deteksi Dini Asap dan Titik Api (Node.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/smokeguard-pi
+ExecStart=/usr/bin/node /home/pi/smokeguard-pi/server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
